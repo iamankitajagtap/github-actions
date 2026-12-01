@@ -29,12 +29,12 @@ jobs:
       - name: Configure SSH
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/jenkins.pem
           printf '%s\n' "$EC2_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/jenkins.pem ~/.ssh/known_hosts
 
       - name: Deploy
         run: |
-          ssh -i ~/.ssh/id_ed25519 "$EC2_USER@$EC2_HOST" "mkdir -p /home/$EC2_USER/python-app"
-          scp -i ~/.ssh/id_ed25519 -r app.py requirements.txt templates static "$EC2_USER@$EC2_HOST:/home/$EC2_USER/python-app/"
-          ssh -i ~/.ssh/id_ed25519 "$EC2_USER@$EC2_HOST" "cd /home/$EC2_USER/python-app && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && sudo systemctl restart python-app"
+          ssh -i ~/.ssh/jenkins.pem "$EC2_USER@$EC2_HOST" "mkdir -p /home/$EC2_USER/python-app"
+          scp -i ~/.ssh/jenkins.pem -r app.py requirements.txt templates static "$EC2_USER@$EC2_HOST:/home/$EC2_USER/python-app/"
+          ssh -i ~/.ssh/jenkins.pem "$EC2_USER@$EC2_HOST" "cd /home/$EC2_USER/python-app && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && sudo systemctl restart python-app"
