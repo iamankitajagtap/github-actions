@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ankita Jagtap - Cloud & DevOps Engineer Portfolio">
+  <title>Ankita Jagtap | Cloud & DevOps Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1a2b;
+      --card: rgba(15, 31, 51, .72);
+      --text: #eef6ff;
+      --muted: #9fb2c8;
+      --primary: #55c2ff;
+      --secondary: #8b7cff;
+      --border: rgba(255,255,255,.09);
+      --shadow: 0 20px 60px rgba(0,0,0,.28);
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(85,194,255,.12), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(139,124,255,.13), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(92%, var(--max)); margin: auto; }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(7,17,31,.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: Poppins, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+    .logo span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 600;
+      transition: .25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 130px 0 70px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--primary);
+      background: rgba(85,194,255,.08);
+      border: 1px solid rgba(85,194,255,.18);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #56e39f;
+      box-shadow: 0 0 12px #56e39f;
+    }
+
+    h1 {
+      font-family: Poppins, sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      line-height: 1.02;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+    .gradient {
+      background: linear-gradient(90deg, var(--primary), #b69cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      max-width: 690px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: .9rem;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      color: #03111d;
+      background: linear-gradient(135deg, #66d0ff, #8c9dff);
+      box-shadow: 0 10px 28px rgba(85,194,255,.18);
+    }
+    .btn-secondary { background: rgba(255,255,255,.04); color: var(--text); }
+
+    .hero-card {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      width: 310px; height: 310px;
+      border: 1px solid rgba(85,194,255,.2);
+      border-radius: 50%;
+      position: relative;
+      animation: spin 18s linear infinite;
+    }
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 30px var(--primary);
+    }
+    .orbit::before { width: 12px; height: 12px; top: 10px; left: 55px; }
+    .orbit::after { width: 9px; height: 9px; right: 18px; bottom: 62px; background: var(--secondary); box-shadow: 0 0 30px var(--secondary); }
+
+    .cloud-core {
+      position: absolute;
+      inset: 55px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(85,194,255,.14), rgba(139,124,255,.14));
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: inset 0 0 50px rgba(85,194,255,.08), var(--shadow);
+    }
+    .cloud-core i { font-size: 5rem; color: var(--primary); text-shadow: 0 0 35px rgba(85,194,255,.35); }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* General sections */
+    section { padding: 100px 0; }
+    .section-heading { margin-bottom: 45px; }
+    .section-heading .label {
+      color: var(--primary);
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+    .section-heading h2 {
+      font-family: Poppins, sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-top: 7px;
+      letter-spacing: -1.2px;
+    }
+    .section-heading p { color: var(--muted); max-width: 680px; margin-top: 9px; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 45px;
+      align-items: start;
+    }
+    .about-card, .info-card, .project-card, .skill-card, .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .about-card { padding: 32px; }
+    .about-card i.big { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
+    .about-card h3 { font-size: 1.45rem; margin-bottom: 12px; }
+    .about-card p { color: var(--muted); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: rgba(255,255,255,.025);
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--primary); }
+    .stat span { color: var(--muted); font-size: .82rem; }
+
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(var(--primary), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 28px; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -28px; top: 8px;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 14px rgba(85,194,255,.7);
+    }
+    .timeline-item h3 { font-size: 1.05rem; }
+    .timeline-item .date { color: var(--primary); font-size: .8rem; font-weight: 700; }
+    .timeline-item p { color: var(--muted); font-size: .92rem; margin-top: 5px; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .skill-card { padding: 23px; transition: .25s; }
+    .skill-card:hover, .project-card:hover { transform: translateY(-5px); border-color: rgba(85,194,255,.28); }
+    .skill-icon {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: rgba(85,194,255,.09);
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+    .skill-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .skill-card p { color: var(--muted); font-size: .84rem; }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .project-card { padding: 27px; transition: .25s; }
+    .project-top { display:flex; justify-content:space-between; gap:15px; align-items:start; }
+    .project-number { color: rgba(255,255,255,.3); font-size: .8rem; font-weight: 800; }
+    .project-card h3 { font-size: 1.2rem; margin: 9px 0; }
+    .project-card p { color: var(--muted); font-size: .9rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; margin: 18px 0; }
+    .tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(139,124,255,.08);
+      border: 1px solid rgba(139,124,255,.14);
+      color: #c9c1ff;
+      font-size: .72rem;
+      font-weight: 600;
+    }
+    .project-link { color: var(--primary); font-weight: 700; font-size: .83rem; }
+
+    /* Contact */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr .8fr;
+      gap: 22px;
+    }
+    .contact-card { padding: 32px; }
+    .contact-card h3 { font-family:Poppins,sans-serif; font-size: 1.5rem; margin-bottom: 9px; }
+    .contact-card p { color: var(--muted); margin-bottom: 20px; }
+    .contact-list { list-style:none; display:grid; gap:12px; }
+    .contact-list li { display:flex; align-items:center; gap:12px; color:var(--muted); }
+    .contact-list i { width: 35px; height:35px; display:grid; place-items:center; border-radius:10px; background:rgba(85,194,255,.08); color:var(--primary); }
+    .availability {
+      display:flex; align-items:center; gap:8px;
+      color:#8ce9bb; font-size:.82rem; font-weight:700;
+      margin-bottom: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    .socials { display:flex; gap:12px; }
+    .socials a { width:35px; height:35px; display:grid; place-items:center; border:1px solid var(--border); border-radius:10px; color:var(--muted); transition:.2s; }
+    .socials a:hover { color:var(--primary); border-color:rgba(85,194,255,.3); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: .65s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .hero-card { min-height: 320px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .menu-btn { display:block; }
+      .nav-links {
+        display:none;
+        position:absolute;
+        top:72px; left:4%; right:4%;
+        padding:18px;
+        flex-direction:column;
+        align-items:flex-start;
+        background:rgba(7,17,31,.97);
+        border:1px solid var(--border);
+        border-radius:15px;
+      }
+      .nav-links.open { display:flex; }
+      h1 { letter-spacing:-2px; }
+      .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+      .orbit { width:250px; height:250px; }
+      .cloud-core { inset:45px; }
+      section { padding: 78px 0; }
+      .footer-inner { flex-direction:column; text-align:center; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">Ankita<span>.</span></a>
+        <button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Open to Cloud & DevOps opportunities</div>
+          <h1>Hi, I'm <span class="gradient">Ankita Jagtap</span>.</h1>
+          <p class="hero-text">
+            Cloud & DevOps Engineer focused on building reliable AWS infrastructure,
+            automating deployments, and containerizing applications with modern DevOps tools.
+          </p>
+          <div class="buttons">
+            <a class="btn btn-primary" href="#projects"><i class="fa-solid fa-code"></i> View Projects</a>
+            <a class="btn btn-secondary" href="#contact"><i class="fa-regular fa-paper-plane"></i> Contact Me</a>
+            <a class="btn btn-secondary" href="https://github.com/iamankitajagtap" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="orbit">
+            <div class="cloud-core"><i class="fa-solid fa-cloud"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="label">About Me</div>
+          <h2>Cloud-minded. Automation-focused.</h2>
+          <p>A practical portfolio highlighting my AWS, DevOps, infrastructure automation and deployment work.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <i class="fa-solid fa-terminal big"></i>
+            <h3>My Approach</h3>
+            <p>
+              I enjoy turning manual infrastructure and deployment tasks into repeatable,
+              automated workflows. My focus is on hands-on AWS, Docker, Kubernetes,
+              Terraform and CI/CD practices.
+            </p>
+            <div class="stats">
+              <div class="stat"><strong>AWS</strong><span>Cloud Infrastructure</span></div>
+              <div class="stat"><strong>DevOps</strong><span>Automation & CI/CD</span></div>
+              <div class="stat"><strong>Docker</strong><span>Containerization</span></div>
+              <div class="stat"><strong>Terraform</strong><span>Infrastructure as Code</span></div>
+            </div>
+          </div>
+
+          <div class="timeline reveal">
+            <div class="timeline-item">
+              <div class="date">CURRENT</div>
+              <h3>Cloud Engineer Intern — Cravita Technologies</h3>
+              <p>Working with cloud infrastructure, deployments and DevOps practices while building practical industry experience.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="date">EDUCATION</div>
+              <h3>Master of Computer Applications (MCA)</h3>
+              <p>Completed MCA with a focus on Data Science and Cloud Computing.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="date">FOCUS</div>
+              <h3>AWS & DevOps Engineering</h3>
+              <p>Hands-on work across EC2, VPC, ALB, ASG, RDS, Lambda, CloudWatch, Docker, Jenkins, GitHub Actions, Kubernetes and Terraform.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="label">Technical Skills</div>
+          <h2>Tools I work with.</h2>
+          <p>Core technologies used across my cloud, infrastructure and deployment projects.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-brands fa-aws"></i></div>
+            <h3>AWS Cloud</h3>
+            <p>EC2, VPC, ALB, ASG, S3, RDS, IAM, Lambda, EventBridge, CloudWatch, SNS and DynamoDB.</p>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-cubes"></i></div>
+            <h3>DevOps & IaC</h3>
+            <p>Terraform, CloudFormation, Jenkins, GitHub Actions, Git, GitHub and Shell scripting.</p>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-brands fa-docker"></i></div>
+            <h3>Containers</h3>
+            <p>Docker, Docker Compose, containerized applications, Nginx and PHP-FPM.</p>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-dharmachakra"></i></div>
+            <h3>Kubernetes</h3>
+            <p>Container orchestration fundamentals, workloads, services and cluster operations.</p>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>Monitoring</h3>
+            <p>CloudWatch, Prometheus and Grafana for metrics, dashboards and alerting.</p>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+            <h3>Databases</h3>
+            <p>MySQL, MariaDB, PostgreSQL and Amazon RDS with migration and replication concepts.</p>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+            <h3>Programming</h3>
+            <p>Python, Java, HTML, CSS and JavaScript for automation and application development.</p>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>Web & Linux</h3>
+            <p>Amazon Linux, Nginx, Apache, Tomcat, Linux administration and server deployment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="label">Featured Work</div>
+          <h2>Projects I've built.</h2>
+          <p>Selected hands-on cloud and DevOps projects demonstrating practical infrastructure skills.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-top">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span class="project-number">01</span>
+            </div>
+            <h3>AWS EBS Backup Automation</h3>
+            <p>Automated EBS volume snapshot backups using AWS Lambda and Amazon EventBridge, reducing manual backup effort.</p>
+            <div class="tags"><span class="tag">AWS Lambda</span><span class="tag">EventBridge</span><span class="tag">Python</span><span class="tag">EBS</span></div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <i class="fa-solid fa-database"></i>
+              <span class="project-number">02</span>
+            </div>
+            <h3>EC2 MySQL to Amazon RDS Migration</h3>
+            <p>Designed and executed a database migration from an EC2-hosted MySQL environment to Amazon RDS.</p>
+            <div class="tags"><span class="tag">EC2</span><span class="tag">RDS</span><span class="tag">MySQL</span><span class="tag">AWS</span></div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <i class="fa-brands fa-docker"></i>
+              <span class="project-number">03</span>
+            </div>
+            <h3>Containerized WordPress on AWS</h3>
+            <p>Deployed WordPress using Docker and Docker Compose on an AWS EC2 instance with persistent application data.</p>
+            <div class="tags"><span class="tag">Docker</span><span class="tag">Compose</span><span class="tag">EC2</span><span class="tag">WordPress</span></div>
+            <a class="project-link" href="https://github.com/iamankitajagtap/Containerized-WordPress-Application-on-AWS-EC2" target="_blank" rel="noopener">View on GitHub →</a>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <i class="fa-solid fa-network-wired"></i>
+              <span class="project-number">04</span>
+            </div>
+            <h3>Multi-Region VPC Peering</h3>
+            <p>Configured secure connectivity between VPC environments in different AWS regions and validated cross-region communication.</p>
+            <div class="tags"><span class="tag">VPC</span><span class="tag">Peering</span><span class="tag">AWS</span><span class="tag">Networking</span></div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <i class="fa-solid fa-chart-simple"></i>
+              <span class="project-number">05</span>
+            </div>
+            <h3>CloudWatch Alarm Automation</h3>
+            <p>Built monitoring and alerting workflows using CloudWatch alarms and Amazon SNS notifications for infrastructure events.</p>
+            <div class="tags"><span class="tag">CloudWatch</span><span class="tag">SNS</span><span class="tag">EC2</span><span class="tag">Monitoring</span></div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <i class="fa-solid fa-layer-group"></i>
+              <span class="project-number">06</span>
+            </div>
+            <h3>Dockerized Web Application</h3>
+            <p>Built a containerized web application with Nginx, PHP-FPM and MySQL using Docker Compose and a clean service-based setup.</p>
+            <div class="tags"><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">PHP-FPM</span><span class="tag">MySQL</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="label">Let's Connect</div>
+          <h2>Have an opportunity?</h2>
+          <p>I'm interested in Cloud, DevOps and infrastructure engineering opportunities.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-card reveal">
+            <div class="availability"><span class="dot"></span> Available for opportunities</div>
+            <h3>Let's build something reliable.</h3>
+            <p>
+              Whether it's cloud infrastructure, automation, containerization or CI/CD,
+              I'd be happy to connect and discuss opportunities.
+            </p>
+            <div class="buttons">
+              <a class="btn btn-primary" href="mailto:your-email@example.com"><i class="fa-regular fa-envelope"></i> Email Me</a>
+              <a class="btn btn-secondary" href="https://github.com/iamankitajagtap" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+
+          <div class="contact-card reveal">
+            <ul class="contact-list">
+              <li><i class="fa-solid fa-location-dot"></i><span>Pune, Maharashtra, India</span></li>
+              <li><i class="fa-solid fa-cloud"></i><span>Cloud & DevOps Engineering</span></li>
+              <li><i class="fa-brands fa-github"></i><span>github.com/iamankitajagtap</span></li>
+              <li><i class="fa-brands fa-linkedin"></i><span>LinkedIn — Ankita Jagtap</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Ankita Jagtap. Built with HTML, CSS & JavaScript.</p>
+      <div class="socials">
+        <a href="https://github.com/iamankitajagtap" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#contact" aria-label="Contact"><i class="fa-regular fa-envelope"></i></a>
+        <a href="#home" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open"));
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
